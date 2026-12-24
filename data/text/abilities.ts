@@ -2720,4 +2720,9 @@ export const AbilitiesText: { [id: IDEntry]: AbilityText } = {
 
 		transform: "[POKEMON] adapted to the climate!",
 	},
+	christmasspirit: {
+		name: "Christmas Spirit",
+		desc: "This Pokemon cannot fall asleep. Gaining this Ability while asleep cures it. Doubles the power of Present and moves used by Metronome.",
+		shortDesc: "Unable to sleep; Present/Metronome 2x BP.",
+	},
 };

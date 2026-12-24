@@ -7730,4 +7730,43 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		rating: 1,
 		num: 10057,
 	},
+	christmasspirit: {
+		onUpdate(pokemon) {
+			if (pokemon.status === 'slp') {
+				this.add('-activate', pokemon, 'ability: Christmas Spirit');
+				pokemon.cureStatus();
+			}
+		},
+		onSetStatus(status, target, source, effect) {
+			if (status.id !== 'slp') return;
+			if ((effect as Move)?.status) {
+				this.add('-immune', target, '[from] ability: Christmas Spirit');
+			}
+			return false;
+		},
+		onTryAddVolatile(status, target) {
+			if (status.id === 'yawn') {
+				this.add('-immune', target, '[from] ability: Christmas Spirit');
+				return null;
+			}
+		},
+		onModifyAtkPriority: 5,
+		onModifyAtk(atk, attacker, defender, move) {
+			if (['present', 'metronome'].includes(move.id)) {
+				this.debug('Christmas Spirit boost');
+				return this.chainModify(2);
+			}
+		},
+		onModifySpAPriority: 5,
+		onModifySpA(atk, attacker, defender, move) {
+			if (['present', 'metronome'].includes(move.id)) {
+				this.debug('Christmas Spirit boost');
+				return this.chainModify(2);
+			}
+		},
+		flags: {breakable: 1},
+		name: "Christmas Spirit",
+		rating: 2,
+		num: 11225,
+	},
 };
