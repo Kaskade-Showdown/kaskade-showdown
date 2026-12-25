@@ -4793,7 +4793,7 @@ export const Pokedex: import('../sim/dex-species').SpeciesDataTable = {
 		name: "Delibird",
 		types: ["Ice", "Flying"],
 		baseStats: { hp: 45, atk: 55, def: 45, spa: 65, spd: 45, spe: 75 },
-		abilities: { 0: "Vital Spirit", 1: "Hustle", H: "Insomnia" },
+		abilities: { 0: "Slush Rush", 1: "Hustle", H: "Christmas Spirit" },
 		heightm: 0.9,
 		weightkg: 16,
 		color: "Red",
